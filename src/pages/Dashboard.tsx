@@ -14,6 +14,12 @@ import {
 } from "recharts";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
+import {
+  ComposableMap,
+  Geographies,
+  Geography,
+  Marker,
+} from "react-simple-maps";
 
 const statsCards = [
   { label: "Customers", value: "3,781", change: "+11.01%", icon: "👥" },
@@ -49,6 +55,16 @@ const pieData = [
 
 const pieColors = ["#4F46E5", "#22C55E", "#F97316", "#0EA5E9"];
 
+// Locations with coordinates for markers
+const locations = [
+  { city: "New York", users: "72k", percentage: 100, coordinates: [-74.006, 40.7128] },
+  { city: "London", users: "61k", percentage: 80, coordinates: [-0.1276, 51.5074] },
+  { city: "Cairo", users: "39k", percentage: 60, coordinates: [31.2357, 30.0444] },
+  { city: "São Paulo", users: "54k", percentage: 75, coordinates: [-46.6333, -23.5505] },
+];
+
+
+
 const topProducts = [
   {
     name: "ASOS Ridley High Waist",
@@ -80,13 +96,6 @@ const topProducts = [
     qty: 64,
     amount: "$1,965.81",
   },
-];
-
-const locations = [
-  { city: "New York", users: "72k", percentage: 100 },
-  { city: "San Francisco", users: "39k", percentage: 60 },
-  { city: "Sydney", users: "25k", percentage: 40 },
-  { city: "Singapore", users: "61k", percentage: 80 },
 ];
 
 const notifications = [
@@ -302,6 +311,10 @@ const ContactsList = ({ data }: ContactsListProps) => (
     </ul>
   </div>
 );
+
+// World map GeoJSON (very stable, used in examples)
+const geoUrl =
+  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 export default function Dashboard() {
   const chartStrokeColor = "rgb(156, 163, 175)";
@@ -542,7 +555,57 @@ export default function Dashboard() {
                       ))}
                     </div>
 
-                    <div className="hidden sm:block w-32 h-32 world-map flex-shrink-0" />
+                    {/* React Simple Maps world map */}
+                    <div className="hidden sm:flex w-40 h-40 flex-shrink-0 items-center justify-center">
+                      <ComposableMap
+                        width={160}
+                        height={160}
+                        projectionConfig={{ scale: 65 }}
+                      >
+                        <Geographies geography={geoUrl}>
+                          {({ geographies }: { geographies: any[] }) =>
+                            geographies.map((geo: any) => (
+                              <Geography
+                                key={geo.rsmKey}
+                                geography={geo}
+                                fill="#E5E7EB"
+                                stroke="#CBD5F5"
+                                style={{
+                                  default: { outline: "none" },
+                                  hover: { outline: "none", fill: "#CBD5F5" },
+                                  pressed: { outline: "none" },
+                                }}
+                              />
+                            ))
+                          }
+                        </Geographies>
+                        {locations.map((loc) => (
+  <Marker
+    key={loc.city}
+    coordinates={loc.coordinates as [number, number]}
+  >
+    <g>
+      {/* outer soft ring */}
+      <circle
+        r={7}
+        fill="none"
+        stroke="#4F46E5"
+        strokeWidth={1}
+        opacity={0.25}
+      />
+      {/* solid dot */}
+      <circle
+        r={4}
+        fill="#4F46E5"
+        stroke="#FFFFFF"
+        strokeWidth={1}
+      />
+    </g>
+  </Marker>
+))}
+
+                      </ComposableMap>
+                    </div>
                   </div>
                 </div>
 
