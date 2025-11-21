@@ -1,5 +1,3 @@
-// src/pages/Dashboard.tsx
-import React from "react";
 import {
   LineChart,
   Line,
@@ -15,9 +13,7 @@ import {
   Cell,
 } from "recharts";
 import { motion } from "framer-motion";
-import type { Variants } from "framer-motion"; // ✅ Variants comes from framer-motion, not recharts
-
-// --- DATA DEFINITIONS ---
+import type { Variants } from "framer-motion";
 
 const statsCards = [
   { label: "Customers", value: "3,781", change: "+11.01%", icon: "👥" },
@@ -144,8 +140,6 @@ const contacts = [
   "Koray Okumus",
 ];
 
-// --- TYPES ---
-
 interface StatCardProps {
   label: string;
   value: string;
@@ -170,8 +164,6 @@ interface ContactsListProps {
   data: string[];
 }
 
-// --- MOTION VARIANTS ---
-
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -195,8 +187,6 @@ const itemVariants: Variants = {
     },
   },
 };
-
-// --- SMALL COMPONENTS ---
 
 const StatCard = ({ label, value, change, icon }: StatCardProps) => {
   const isPositive = change.includes("+");
@@ -313,15 +303,12 @@ const ContactsList = ({ data }: ContactsListProps) => (
   </div>
 );
 
-// --- MAIN DASHBOARD ---
-
 export default function Dashboard() {
-  const chartStrokeColor = "rgb(156, 163, 175)"; // neutral-400
+  const chartStrokeColor = "rgb(156, 163, 175)";
 
   return (
     <div className="w-full">
       <div className="flex flex-col gap-6 md:gap-8">
-        {/* Header */}
         <div className="flex items-center justify-between">
           <h1 className="text-xl md:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
             Welcome Back,{" "}
@@ -340,16 +327,13 @@ export default function Dashboard() {
           </motion.button>
         </div>
 
-        {/* Main grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="grid gap-6 lg:grid-cols-[minmax(0,2.6fr),minmax(280px,1fr)]"
         >
-          {/* LEFT COLUMN */}
           <div className="space-y-6">
-            {/* Stat cards */}
             <motion.div
               variants={containerVariants}
               className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -359,7 +343,6 @@ export default function Dashboard() {
               ))}
             </motion.div>
 
-            {/* Bar chart */}
             <motion.div
               variants={itemVariants}
               className="rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 shadow-card p-5"
@@ -428,12 +411,10 @@ export default function Dashboard() {
               </div>
             </motion.div>
 
-            {/* Revenue + Location + Pie */}
             <motion.div
               variants={itemVariants}
               className="grid gap-6 lg:grid-cols-1 xl:grid-cols-[minmax(0,2fr),minmax(0,1.1fr)]"
             >
-              {/* Revenue line chart */}
               <div className="rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 shadow-card p-5">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3">
                   <div>
@@ -534,9 +515,7 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              {/* Location + Pie column */}
               <div className="space-y-6">
-                {/* Revenue by Location */}
                 <div className="rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 shadow-card p-5">
                   <p className="text-base font-semibold mb-4 text-neutral-800 dark:text-neutral-50">
                     Revenue by Location
@@ -563,12 +542,10 @@ export default function Dashboard() {
                       ))}
                     </div>
 
-                    {/* map panel */}
                     <div className="hidden sm:block w-32 h-32 world-map flex-shrink-0" />
                   </div>
                 </div>
 
-                {/* Total Sales pie */}
                 <div className="rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 shadow-card p-5">
                   <p className="text-base font-semibold mb-4 text-neutral-800 dark:text-neutral-50">
                     Total Sales Distribution
@@ -625,7 +602,6 @@ export default function Dashboard() {
                           className="flex items-center justify-between text-neutral-600 dark:text-neutral-300"
                         >
                           <div className="flex items-center gap-3">
-                            {/* ✅ only use valid CSS props in style */}
                             <span
                               className="h-3 w-3 rounded-full flex-shrink-0 ring-2 ring-offset-2 ring-offset-white dark:ring-offset-neutral-950"
                               style={{ backgroundColor: pieColors[idx] }}
@@ -643,7 +619,6 @@ export default function Dashboard() {
               </div>
             </motion.div>
 
-            {/* Top products table */}
             <motion.div
               variants={itemVariants}
               className="rounded-2xl bg-white dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 shadow-card p-5"
@@ -698,7 +673,6 @@ export default function Dashboard() {
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN */}
           <div className="space-y-6">
             <motion.div variants={itemVariants}>
               <NotificationsList data={notifications} />
